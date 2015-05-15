@@ -45,7 +45,7 @@ And gets filled up in the same way
 
 For the next insert, we will get second-order branching.
 
-![second order branching](http://gateway.ipfs.io/ipfs/QmRS91fqYfbWbTcGkdhUSas9KdwzuAPGybPLBkg9vFD8V6/secondorder.png)
+![second order branching](http://gateway.ipfs.io/ipfs/QmVCuxBHadxP55jkdepba4SmHvzH2VDz9WppmRifYAXkGC/secondorder.png)
 
 As this structure fills up, it will be split into a finger in the same way as before.
 
