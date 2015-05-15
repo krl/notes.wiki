@@ -17,7 +17,7 @@ Nothing surprising happens when you add three more elements.
 
 As the bucket overflows though, it gets split up into a finger structure.
 
-A finger structure keeps track of the first and the last elements in the set in constant time.
+A finger structure keeps track of the first and the last elements in the sequence.
 
 ![a newly splitted off finger](http://gateway.ipfs.io/ipfs/QmRS91fqYfbWbTcGkdhUSas9KdwzuAPGybPLBkg9vFD8V6/justsplit.png)
 
@@ -31,24 +31,22 @@ This time, when we add an extra element, the full bucket gets pushed down the mi
 
 ![the first branch](http://gateway.ipfs.io/ipfs/QmRS91fqYfbWbTcGkdhUSas9KdwzuAPGybPLBkg9vFD8V6/firstbranch.png)
 
-The bucket keeps getting pushed down, until the branch is full.
+Buckets that overflow, keep getting pushed down, until the branch node is full.
 
 ![a full branch](http://gateway.ipfs.io/ipfs/QmRS91fqYfbWbTcGkdhUSas9KdwzuAPGybPLBkg9vFD8V6/fullbranch.png)
 
-After which, it splits into a finger.
+After which, it also splits into a finger, with *first*, *rest*, and *last*
 
 ![the second finger](http://gateway.ipfs.io/ipfs/QmRS91fqYfbWbTcGkdhUSas9KdwzuAPGybPLBkg9vFD8V6/secondfinger.png)
 
-And gets filled up in the same way
+And also gets filled up through buckets getting pushed down the middle (*rest*).
 
 ![filled up second finger](http://gateway.ipfs.io/ipfs/QmRS91fqYfbWbTcGkdhUSas9KdwzuAPGybPLBkg9vFD8V6/secondfingerfull.png)
 
-For the next insert, we will get second-order branching.
+For the next insert, we will get second-order branching, since what is pushed down are now full 'branches', we wrap them in an extra layer as well.
 
 ![second order branching](http://gateway.ipfs.io/ipfs/QmVCuxBHadxP55jkdepba4SmHvzH2VDz9WppmRifYAXkGC/secondorder.png)
 
-As this structure fills up, it will be split into a finger in the same way as before.
+Since at each step down the 'spine' of the structure, another layer of branching is added, the lookups will be worst case logarithmic time, and best case constant time (for the first and last elements).
 
-Since at each step down the 'spine' of the structure, another layer of branching is added, the lookups will be worst case O(log n), and best case constant time for the first and last elements.
-
-Since the structure is append-only, no balancing is required on insert.
+Since this structure requires no balancing, it should be simple to implement as well.
